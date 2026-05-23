@@ -1,149 +1,30 @@
+// SEGUIR A NUMERAÇÃO DE IMPLEMENTAÇÃO DE CADA FUNCIONALIDADE
+
 import axios from "axios";
 
-axios.defaults.baseURL = "https://jsonplaceholder.typicode.com";
-axios.defaults.headers["Authorization"] =
-    "BEARER eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30";
+// 13- múltiplas instâncias (arquivo anotherAPI.tsx)
 
-// axios.interceptors.request.use(function (config) {
-//     config.headers.Authorization2 =
-//         "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30";
-//     console.log(config);
-//     return config;
-// });
+// 12- configurações globais
 
-axios.interceptors.response.use(
-    function (response) {
-        console.log("success");
-        return response;
-    },
-    function (error) {
-        console.log(error.response);
-    },
-);
+// 10- interceptadores de requisição
 
-export const get = async () => {
-    const config = {
-        params: {
-            _limit: 5,
-        },
-    };
+// 11- interceptadores de resposta
 
-    const response = await axios.get(
-        // "posts?_limit=5",
-        "posts",
-        config,
-    );
+// 1- get
 
-    return response;
-};
+// 2- post
 
-export const post = async () => {
-    const data = {
-        title: "title_test",
-        body: "body_test",
-        userId: 1,
-    };
+// 3- put
 
-    const response = await axios.post("posts", data);
+// 4- patch
 
-    return response;
-};
+// 5- delete (del)
 
-export const put = async () => {
-    const data = {
-        title: "title_test_2",
-        body: "body_test_2",
-        userId: 2,
-        id: 1,
-    };
+// 6- múltiplas requisições
 
-    const response = await axios.put("posts/1", data);
+// 7- transformar resposta
 
-    return response;
-};
+// 8- tratamento de erro
 
-export const patch = async () => {
-    const data = {
-        title: "title_test_3",
-        id: 1,
-    };
-
-    const response = await axios.patch("posts/1", data);
-
-    return response;
-};
-
-export const del = async () => {
-    const response = await axios.delete("posts/1");
-
-    return response;
-};
-
-export const multiple = async () => {
-    const data = {
-        title: "title_test",
-        body: "body_test",
-        userId: 1,
-    };
-
-    const response = await Promise.all([
-        axios.get("posts?_limit=1"),
-        axios.get("users?_limit=1"),
-
-        axios.post("posts", data),
-        axios.put("posts/1", data),
-    ]);
-
-    return response;
-};
-
-export const transform = async () => {
-    const config = {
-        params: {
-            _limit: 1,
-        },
-        transformResponse: [
-            function (data: any) {
-                return JSON.parse(data).map((element: any) => {
-                    element.body = element.body.toUpperCase();
-                    return element.body;
-                });
-            },
-        ],
-    };
-
-    const response = await axios.get("posts", config);
-
-    return response;
-};
-
-export const errorHandling = async () => {
-    await axios
-        .get("postsa")
-        .then((response) => {
-            console.log(response);
-        })
-        .catch((error) => {
-            console.log(error);
-        });
-};
-
+// 9- cancelar requisição
 // para funcionar precisa o bloco do "axios.interceptors.request.use"
-export const cancel = async () => {
-    const controller = new AbortController();
-
-    const config = {
-        params: {
-            _limit: 5,
-        },
-        signal: controller.signal,
-    };
-
-    const response = axios.get("posts", config).catch((error) => {
-        console.log(error.message);
-    });
-
-    controller.abort();
-
-    console.log(response);
-};

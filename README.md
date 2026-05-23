@@ -6,8 +6,8 @@ A ideia do repositório é o teste do Cliente HTTP Axios, através de algumas im
 
 **O Repositório possui duas branches:**
 
-**1. _inicial_, não contém a implementação, ideal para começar a editar de acordo com o que se pede nos arquivos `services/{jsonplaceholder.tsx, anotherAPI.tsx}`;**
-**2. _finalizado_, contém toda a implementação para teste do Axios.**
+1. **_inicial_, não contém a implementação, ideal para começar a editar de acordo com o que se pede nos arquivos `services/{jsonplaceholder.tsx, anotherAPI.tsx}`;**
+2. **_finalizado_, contém toda a implementação para teste do Axios.**
 
 ---
 
